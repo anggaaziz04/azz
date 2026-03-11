@@ -1,0 +1,2300 @@
+/* =============================================
+   HEALTHY LIFE FOR STUDENTS - style.css
+   File CSS ini mengatur tampilan seluruh website.
+   
+   Daftar isi:
+   1. CSS Variables (Variabel Warna & Font)
+   2. Reset & Base Styles
+   3. Header & Navigasi
+   4. Hero Section
+   5. Modal / Popup
+   6. Sections & Container
+   7. Kartu Tips
+   8. Section Olahraga
+   9. Section Makanan (Tabs)
+   10. Section Tidur
+   11. CTA Section
+   12. Footer
+   13. Scroll Top Button
+   14. Animasi
+   15. Responsive (HP & Tablet)
+   ============================================= */
+
+/* =============================================
+   1. CSS VARIABLES - Variabel warna dan font
+   Memudahkan pengubahan warna secara konsisten
+   ============================================= */
+:root {
+  /* Warna Primer: Hijau */
+  --green-50:  #f0fdf4;
+  --green-100: #dcfce7;
+  --green-200: #bbf7d0;
+  --green-400: #4ade80;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+
+  /* Warna Sekunder: Biru */
+  --blue-50:  #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+
+  /* Warna Netral */
+  --white:    #ffffff;
+  --gray-50:  #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+
+  /* Warna Peringatan */
+  --red-100:  #fee2e2;
+  --red-500:  #ef4444;
+  --red-600:  #dc2626;
+
+  /* Gradien */
+  --gradient-primary: linear-gradient(135deg, var(--green-500), var(--blue-500));
+  --gradient-hero:    linear-gradient(135deg, #0f4c2a 0%, #0a3d62 50%, #0f4c2a 100%);
+  --gradient-card:    linear-gradient(145deg, var(--white), var(--gray-50));
+
+  /* Bayangan (Shadow) */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+  --shadow-green: 0 8px 30px rgba(34,197,94,0.25);
+  --shadow-blue:  0 8px 30px rgba(59,130,246,0.25);
+
+  /* Border Radius */
+  --radius-sm:  8px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-xl:  32px;
+  --radius-full: 9999px;
+
+  /* Transisi */
+  --transition-fast:   0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow:   0.5s ease;
+
+  /* Font */
+  --font-main: 'Poppins', sans-serif;
+}
+
+
+/* =============================================
+   2. RESET & BASE STYLES
+   Mengatur ulang style bawaan browser
+   ============================================= */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Ukuran elemen sudah termasuk padding dan border */
+}
+
+/* Smooth scrolling saat klik navigasi */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--gray-800);
+  background-color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+
+/* =============================================
+   BACKGROUND ICON LAYER
+   Lapisan ikon mengambang di belakang semua konten
+   ============================================= */
+
+/* Container utama: menutupi seluruh halaman, di belakang semua konten */
+#bg-icons {
+  position: fixed;       /* Ikut scroll halaman karena fixed ke layar? Tidak — kita pakai fixed agar selalu ada */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;  /* Tidak menghalangi klik/sentuh apapun */
+  z-index: 0;            /* Di bawah semua konten */
+  overflow: hidden;
+}
+
+/* Setiap ikon individual */
+.bg-icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  /* Opacity sangat rendah agar tidak mengganggu keterbacaan teks */
+  opacity: 0;
+  user-select: none;
+  animation: bgIconDrift var(--icon-dur, 18s) var(--icon-del, 0s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Emoji di dalam ikon */
+.bg-icon span {
+  display: block;
+  line-height: 1;
+  /* Warna ikon asli dibuat solid (pekat) tetapi pudar secara keseluruhan */
+  filter: opacity(0.85);
+  transition: filter 0.3s ease;
+}
+
+/* ---- Animasi melayang utama: naik jauh dan geser ---- */
+@keyframes bgIconDrift {
+  0% {
+    transform: translateY(0px) translateX(0px) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--icon-op, 0.4);
+  }
+  40% {
+    transform: translateY(-80px) translateX(30px) rotate(15deg) scale(1.1);
+  }
+  60% {
+    transform: translateY(-150px) translateX(-20px) rotate(-10deg) scale(0.95);
+    opacity: var(--icon-op, 0.4);
+  }
+  85% {
+    transform: translateY(-220px) translateX(40px) rotate(25deg) scale(1.05);
+    opacity: var(--icon-op, 0.4);
+  }
+  100% {
+    transform: translateY(-280px) translateX(10px) rotate(10deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* ---- Variasi animasi B: spiral naik ---- */
+@keyframes bgIconDriftB {
+  0% {
+    transform: translateY(0px) translateX(0px) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  15% { opacity: var(--icon-op, 0.45); }
+  35% {
+    transform: translateY(-100px) translateX(-40px) rotate(-15deg) scale(1.15);
+  }
+  65% {
+    transform: translateY(-220px) translateX(35px) rotate(18deg) scale(0.9);
+    opacity: var(--icon-op, 0.45);
+  }
+  85% {
+    transform: translateY(-330px) translateX(-25px) rotate(-8deg) scale(1.08);
+    opacity: var(--icon-op, 0.45);
+  }
+  100% {
+    transform: translateY(-400px) translateX(0px) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+}
+
+/* ---- Variasi animasi C: zig zag lebar ---- */
+@keyframes bgIconDriftC {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  10% { opacity: var(--icon-op, 0.35); }
+  30% {
+    transform: translateY(-90px) translateX(55px) rotate(30deg) scale(1.2);
+    opacity: var(--icon-op, 0.35);
+  }
+  55% {
+    transform: translateY(-180px) translateX(-45px) rotate(-20deg) scale(0.85);
+  }
+  80% {
+    transform: translateY(-290px) translateX(30px) rotate(10deg) scale(1.1);
+    opacity: var(--icon-op, 0.35);
+  }
+  100% {
+    transform: translateY(-360px) translateX(15px) rotate(5deg) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---- Variasi animasi D: jatuh perlahan (reverse gravity) ---- */
+@keyframes bgIconDriftD {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  15% { opacity: var(--icon-op, 0.5); }
+  45% {
+    transform: translateY(120px) translateX(-30px) rotate(-25deg) scale(1.05);
+  }
+  75% {
+    transform: translateY(240px) translateX(25px) rotate(15deg) scale(0.95);
+    opacity: var(--icon-op, 0.5);
+  }
+  100% {
+    transform: translateY(350px) translateX(-10px) rotate(-5deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* ---- Kelas variasi animasi (diterapkan JS) ---- */
+.bg-icon.variant-b { animation-name: bgIconDriftB; }
+.bg-icon.variant-c { animation-name: bgIconDriftC; }
+.bg-icon.variant-d { animation-name: bgIconDriftD; }
+
+/* ---- Pastikan section konten tampil di atas background ---- */
+.header,
+.hero,
+main,
+section,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Nonaktifkan ikon background di perangkat dengan preferensi gerak minimal ---- */
+@media (prefers-reduced-motion: reduce) {
+  .bg-icon {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Reset link (anchor) */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+/* Reset list */
+ul {
+  list-style: none;
+}
+
+/* Gambar responsif */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tombol dasar */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-main);
+}
+
+/* =============================================
+   KOMPONEN BTN (Tombol)
+   ============================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  border: 2px solid transparent;
+  white-space: nowrap;
+}
+
+/* Tombol utama: gradient hijau-biru */
+.btn-primary {
+  background: var(--gradient-primary);
+  color: var(--white);
+  box-shadow: var(--shadow-green);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(34,197,94,0.4);
+}
+
+/* Tombol sekunder: outline transparan */
+.btn-secondary {
+  background: rgba(255,255,255,0.15);
+  color: var(--white);
+  border-color: rgba(255,255,255,0.5);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-3px);
+}
+
+/* Tombol putih: untuk CTA section gelap */
+.btn-white {
+  background: var(--white);
+  color: var(--green-600);
+}
+
+.btn-white:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Tombol outline putih */
+.btn-outline-white {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.btn-outline-white:hover {
+  background: var(--white);
+  color: var(--green-600);
+  transform: translateY(-3px);
+}
+
+/* =============================================
+   CONTAINER - Membatasi lebar konten
+   ============================================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+/* =============================================
+   3. HEADER & NAVIGASI
+   ============================================= */
+.header {
+  position: fixed; /* Tetap di atas saat scroll */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px); /* Efek kaca buram */
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--gray-200);
+  transition: all var(--transition-normal);
+}
+
+/* Efek bayangan saat header di-scroll (ditambah via JS) */
+.header.scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+  animation: spin 8s linear infinite; /* Animasi rotasi lambat */
+}
+
+.logo-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; /* Teks warna gradien */
+  background-clip: text;
+}
+
+/* Daftar menu navigasi */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--gray-700);
+  transition: all var(--transition-fast);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--green-50);
+  color: var(--green-600);
+}
+
+/* Tombol hamburger (hanya tampil di HP) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--gray-700);
+  border-radius: 2px;
+  transition: all var(--transition-normal);
+}
+
+/* Animasi hamburger saat aktif */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+
+/* =============================================
+   4. HERO SECTION
+   ============================================= */
+.hero {
+  min-height: 100vh; /* Tinggi penuh layar */
+  background: var(--gradient-hero);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 24px 80px; /* Padding atas agar tidak tertutup header */
+}
+
+/* Lingkaran dekoratif di background hero */
+.hero-circles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* Tidak menghalangi klik */
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.08;
+}
+
+.circle-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--green-500);
+  top: -100px;
+  right: -100px;
+  animation: float 8s ease-in-out infinite;
+}
+
+.circle-2 {
+  width: 300px;
+  height: 300px;
+  background: var(--blue-500);
+  bottom: -50px;
+  left: -50px;
+  animation: float 6s ease-in-out infinite reverse;
+}
+
+.circle-3 {
+  width: 200px;
+  height: 200px;
+  background: var(--green-400);
+  top: 50%;
+  left: 40%;
+  animation: float 10s ease-in-out infinite;
+}
+
+/* Konten utama hero */
+.hero-content {
+  max-width: 700px;
+  z-index: 1;
+  animation: fadeInUp 1s ease both;
+}
+
+/* Badge kecil di atas judul */
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: var(--white);
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 24px;
+  animation: fadeInUp 1s 0.2s ease both;
+}
+
+/* Judul hero */
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(2.5rem, 6vw, 4.5rem); /* Ukuran font responsif */
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  color: var(--white);
+  animation: fadeInUp 1s 0.3s ease both;
+}
+
+/* Bagian judul dengan warna gradien */
+.title-accent {
+  background: linear-gradient(90deg, var(--green-400), var(--blue-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subjudul hero */
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 36px;
+  line-height: 1.8;
+  animation: fadeInUp 1s 0.4s ease both;
+}
+
+/* Grup tombol hero */
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 48px;
+  animation: fadeInUp 1s 0.5s ease both;
+}
+
+/* Statistik di hero section */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  animation: fadeInUp 1s 0.6s ease both;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--green-400);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255,255,255,0.2);
+}
+
+/* Ilustrasi di kanan hero */
+.hero-illustration {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  animation: fadeInRight 1s 0.5s ease both;
+}
+
+.illustration-card {
+  width: 160px;
+  height: 160px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+}
+
+.illus-emoji {
+  font-size: 5rem;
+}
+
+/* Efek gelombang di sekitar ilustrasi */
+.illus-pulse {
+  position: absolute;
+  inset: -15px;
+  border-radius: var(--radius-xl);
+  border: 2px solid rgba(255,255,255,0.1);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+
+/* =============================================
+   5. MODAL / POPUP Tips Acak
+   ============================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  /* Awalnya tersembunyi */
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+}
+
+/* Saat modal aktif (ditambahkan class 'active' oleh JS) */
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 48px 40px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  transform: scale(0.8) translateY(30px);
+  transition: transform var(--transition-normal);
+}
+
+.modal-overlay.active .modal-box {
+  transform: scale(1) translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  background: var(--gray-100);
+  border-radius: 50%;
+  font-size: 1rem;
+  color: var(--gray-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.modal-close:hover {
+  background: var(--gray-200);
+  color: var(--gray-800);
+}
+
+.modal-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  display: block;
+  animation: bounce 1s ease;
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 16px;
+}
+
+.modal-content {
+  font-size: 1.05rem;
+  color: var(--gray-600);
+  line-height: 1.8;
+  margin-bottom: 28px;
+  padding: 20px;
+  background: var(--green-50);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--green-500);
+}
+
+
+/* =============================================
+   6. SECTIONS & SECTION HEADER
+   ============================================= */
+.section {
+  padding: 100px 24px;
+}
+
+/* Background warna berbeda untuk section selang-seling */
+.section-alt {
+  background: var(--gray-50);
+}
+
+/* Judul dan deskripsi di atas setiap section */
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+/* Badge kecil di atas judul section */
+.section-badge {
+  display: inline-block;
+  background: var(--green-100);
+  color: var(--green-700);
+  padding: 6px 18px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  color: var(--gray-900);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--gray-500);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* Sub-judul dalam section */
+.sub-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+
+/* =============================================
+   7. KARTU TIPS HIDUP SEHAT
+   ============================================= */
+/* Grid 3 kolom untuk kartu tips */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Kartu dasar */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+
+/* Efek hover pada kartu - kartu naik ke atas */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--green-200);
+}
+
+/* Ikon besar di kartu */
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  display: block;
+  transition: transform var(--transition-normal);
+}
+
+.card:hover .card-icon {
+  transform: scale(1.2) rotate(5deg); /* Efek zoom dan rotasi saat hover */
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 12px;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+/* Label kecil di bawah kartu */
+.card-tip-label {
+  display: inline-block;
+  background: var(--green-50);
+  color: var(--green-700);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+
+/* =============================================
+   8. SECTION OLAHRAGA
+   ============================================= */
+/* Layout dua kolom: info di kiri, kartu di kanan */
+.exercise-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Panel info kiri */
+.exercise-info {
+  background: var(--gradient-primary);
+  border-radius: var(--radius-xl);
+  padding: 40px 36px;
+  color: var(--white);
+  position: sticky; /* Tetap di posisi saat scroll */
+  top: 100px;
+}
+
+.exercise-info h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+/* List manfaat olahraga */
+.benefit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.benefit-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.benefit-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0; /* Tidak ikut mengecil */
+}
+
+.benefit-list strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.benefit-list p {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+/* Kartu olahraga di kanan */
+.exercise-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Kartu olahraga horizontal */
+.exercise-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+}
+
+.exercise-emoji {
+  font-size: 2.5rem;
+  width: 64px;
+  height: 64px;
+  background: var(--green-50);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-normal);
+}
+
+.exercise-card:hover .exercise-emoji {
+  background: var(--green-100);
+  transform: scale(1.1);
+}
+
+.exercise-detail {
+  flex: 1;
+}
+
+.exercise-detail h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 6px;
+}
+
+.exercise-detail p {
+  font-size: 0.88rem;
+  color: var(--gray-500);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* Meta info olahraga (durasi & tingkat kesulitan) */
+.exercise-meta {
+  display: flex;
+  gap: 12px;
+}
+
+.exercise-meta span {
+  background: var(--blue-50);
+  color: var(--blue-600);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+
+/* =============================================
+   9. SECTION MAKANAN (TABS)
+   ============================================= */
+/* Container tombol tab */
+.food-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+/* Tombol tab */
+.tab-btn {
+  padding: 12px 28px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  background: var(--gray-100);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.tab-btn:hover {
+  background: var(--green-50);
+  color: var(--green-600);
+}
+
+/* Tab aktif */
+.tab-btn.active {
+  background: var(--gradient-primary);
+  color: var(--white);
+  box-shadow: var(--shadow-green);
+}
+
+/* Konten tab (awalnya tersembunyi) */
+.tab-content {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+/* Konten tab yang aktif */
+.tab-content.active {
+  display: block;
+}
+
+/* Grid kartu makanan */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Kartu makanan */
+.food-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+
+.food-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--green-200);
+}
+
+.food-emoji {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  display: block;
+  transition: transform var(--transition-normal);
+}
+
+.food-card:hover .food-emoji {
+  transform: scale(1.2);
+}
+
+.food-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 10px;
+}
+
+.food-card p {
+  font-size: 0.85rem;
+  color: var(--gray-500);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* Tag nutrisi */
+.food-tag {
+  display: inline-block;
+  background: var(--green-100);
+  color: var(--green-700);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Kartu makanan yang harus dihindari (merah) */
+.food-avoid {
+  border-color: var(--red-100);
+}
+
+.food-avoid:hover {
+  border-color: var(--red-500);
+}
+
+/* Tag merah untuk makanan yang dihindari */
+.food-tag-bad {
+  background: var(--red-100);
+  color: var(--red-600);
+}
+
+
+/* =============================================
+   10. SECTION TIDUR
+   ============================================= */
+/* Rekomendasi waktu tidur */
+.sleep-recommendation {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 60px;
+  border: 1px solid var(--gray-200);
+}
+
+/* Jam besar di kiri */
+.sleep-clock {
+  flex-shrink: 0;
+}
+
+.clock-face {
+  width: 120px;
+  height: 120px;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-green);
+  animation: float 4s ease-in-out infinite;
+}
+
+.clock-emoji {
+  font-size: 3.5rem;
+}
+
+.sleep-info h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 20px;
+}
+
+/* Kartu durasi tidur */
+.sleep-duration {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.duration-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: var(--gray-50);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gray-200);
+  transition: var(--transition-normal);
+}
+
+/* Kartu durasi yang disorot (SMP/SMA) */
+.dur-highlight {
+  border-color: var(--green-500);
+  background: var(--green-50);
+}
+
+.dur-age {
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  font-weight: 500;
+  text-align: center;
+}
+
+.dur-hours {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--green-600);
+}
+
+/* Grid manfaat tidur */
+.sleep-benefits {
+  margin-bottom: 60px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Kartu manfaat tidur */
+.benefit-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+
+.benefit-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue-200);
+}
+
+.benefit-icon-big {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.benefit-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gray-800);
+  margin-bottom: 10px;
+}
+
+.benefit-card p {
+  font-size: 0.88rem;
+  color: var(--gray-500);
+  line-height: 1.6;
+}
+
+/* Timeline tips tidur */
+.tips-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 20px;
+}
+
+/* Garis vertikal timeline */
+.tips-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--gradient-primary);
+  border-radius: 3px;
+}
+
+/* Item dalam timeline */
+.timeline-item {
+  padding: 0 0 32px 32px;
+  position: relative;
+}
+
+/* Titik bulat di garis timeline */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  border: 3px solid var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.timeline-time {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--green-600);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.timeline-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+}
+
+.timeline-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.timeline-content strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--gray-800);
+  margin-bottom: 6px;
+}
+
+.timeline-content p {
+  font-size: 0.88rem;
+  color: var(--gray-500);
+  line-height: 1.6;
+}
+
+
+/* =============================================
+   11. CTA SECTION
+   ============================================= */
+.cta-section {
+  background: var(--gradient-primary);
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.cta-emoji {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  display: block;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.cta-section h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.cta-section p {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.85);
+  max-width: 500px;
+  margin: 0 auto 36px;
+  line-height: 1.8;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+
+/* =============================================
+   12. FOOTER
+   ============================================= */
+.footer {
+  background: var(--gray-900);
+  color: var(--white);
+  padding: 64px 24px 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.5fr;
+  gap: 48px;
+  padding-bottom: 48px;
+}
+
+/* Logo di footer */
+.footer-logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--green-400);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-desc {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+}
+
+/* Judul kolom footer */
+.footer-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+/* Daftar link footer */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+  transition: all var(--transition-fast);
+}
+
+.footer-links a:hover {
+  color: var(--green-400);
+  padding-left: 6px;
+}
+
+/* Quote di footer */
+.footer-quote {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.8;
+  font-style: italic;
+  border-left: 3px solid var(--green-500);
+  padding-left: 16px;
+  margin-bottom: 12px;
+}
+
+.footer-quote-author {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+}
+
+/* Garis pemisah footer */
+.footer-divider {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Bagian paling bawah footer */
+.footer-bottom {
+  padding: 32px 0;
+  text-align: center;
+}
+
+.footer-message {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.4);
+}
+
+
+/* =============================================
+   13. TOMBOL SCROLL TO TOP
+   ============================================= */
+.scroll-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 52px;
+  height: 52px;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-green);
+  z-index: 999;
+  cursor: pointer;
+  /* Awalnya tersembunyi */
+  opacity: 0;
+  transform: translateY(20px);
+  visibility: hidden;
+  transition: all var(--transition-normal);
+}
+
+/* Saat tombol terlihat (ditambah class 'visible' oleh JS) */
+.scroll-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.scroll-top:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(34,197,94,0.4);
+}
+
+
+/* =============================================
+   14. ANIMASI KEYFRAMES
+   ============================================= */
+/* Animasi masuk dari bawah */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animasi masuk dari kanan */
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Animasi muncul biasa */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Animasi mengambang naik-turun */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-15px); }
+}
+
+/* Animasi gelombang / denyut */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50%       { transform: scale(1.1); opacity: 0.1; }
+}
+
+/* Animasi memantul */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* Animasi rotasi */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Animasi untuk elemen yang muncul saat di-scroll (oleh JS) */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Class untuk elemen yang mulanya tersembunyi (untuk scroll animation) */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =============================================
+   15. RESPONSIVE DESIGN (HP & TABLET)
+   Mengatur tampilan untuk layar kecil
+   ============================================= */
+
+/* ---- Tablet (max 1024px) ---- */
+@media (max-width: 1024px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom di tablet */
+  }
+
+  .food-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .exercise-layout {
+    grid-template-columns: 1fr; /* Stack jadi 1 kolom */
+  }
+
+  .exercise-info {
+    position: static; /* Non-sticky di tablet */
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .hero-illustration {
+    display: none; /* Sembunyikan ilustrasi di tablet kecil */
+  }
+}
+
+/* ---- HP (max 768px) ---- */
+@media (max-width: 768px) {
+  /* Tampilkan tombol hamburger */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Sembunyikan menu navigasi */
+  .nav-links {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    border-top: 1px solid var(--gray-200);
+    /* Menu tersembunyi awalnya */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-normal);
+  }
+
+  /* Menu tampil saat hamburger diklik */
+  .nav-links.open {
+    max-height: 400px;
+  }
+
+  .nav-link {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+  }
+
+  /* Hero section di HP */
+  .hero {
+    padding: 100px 24px 60px;
+    text-align: center;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    justify-content: center;
+  }
+
+  /* Kartu 1 kolom di HP */
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Rekomendasi tidur di HP */
+  .sleep-recommendation {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .sleep-duration {
+    justify-content: center;
+  }
+
+  /* Footer 1 kolom di HP */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Sembunyikan kolom ketiga footer di HP */
+  .footer-grid > div:last-child {
+    display: none;
+  }
+
+  /* Modal lebih kecil di HP */
+  .modal-box {
+    padding: 36px 24px;
+  }
+
+  .scroll-top {
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* ---- HP Kecil (max 480px) ---- */
+@media (max-width: 480px) {
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .stat-divider {
+    display: none;
+  }
+
+  .food-tabs {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tab-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .sleep-duration {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+/* =============================================
+   16. ANIMASI PREMIUM TAMBAHAN
+   Semua style animasi baru yang dikendalikan JS
+   ============================================= */
+
+/* ----- HERO: Animasi Gradien Bergerak ----- */
+.hero {
+  background-size: 400% 400%;
+  animation: heroGradientShift 12s ease infinite;
+}
+
+@keyframes heroGradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ----- HERO: Aurora / Cahaya Latar ----- */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(34,197,94,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 70%, rgba(59,130,246,0.12) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  animation: auroraShift 8s ease-in-out infinite alternate;
+}
+
+@keyframes auroraShift {
+  0%   { opacity: 0.6; transform: scale(1); }
+  100% { opacity: 1;   transform: scale(1.05); }
+}
+
+/* ----- HERO BADGE: Animasi Shimmer ----- */
+.hero-badge {
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 1s 0.2s ease both;
+}
+
+.hero-badge::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmerBadge 3s ease-in-out infinite;
+}
+
+@keyframes shimmerBadge {
+  0%   { left: -100%; }
+  60%  { left: 150%; }
+  100% { left: 150%; }
+}
+
+/* ----- HERO TITLE: Animasi Gradient Text Bergerak ----- */
+.title-accent {
+  background: linear-gradient(90deg, #4ade80, #60a5fa, #34d399, #60a5fa, #4ade80);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientTextMove 4s linear infinite;
+}
+
+@keyframes gradientTextMove {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* ----- LOGO ICON: Pulse glow saat hover ----- */
+.logo:hover .logo-icon {
+  animation: glowPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  from { filter: drop-shadow(0 0 4px rgba(34,197,94,0.6)); }
+  to   { filter: drop-shadow(0 0 12px rgba(34,197,94,1)); }
+}
+
+/* ----- SECTION BADGE: Pulse Glow ----- */
+.section-badge {
+  animation: badgePulse 3s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.3); }
+  50%       { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+}
+
+/* ----- SECTION TITLE: Gradient Animasi ----- */
+.section-title {
+  background: linear-gradient(135deg, var(--gray-900) 40%, var(--green-600) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: text-shadow var(--transition-normal);
+}
+
+/* ----- KARTU: Shimmer Effect saat hover ----- */
+.card::before,
+.food-card::before,
+.benefit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  transition: none;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.card,
+.food-card,
+.benefit-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover::before,
+.food-card:hover::before,
+.benefit-card:hover::before {
+  animation: cardShimmer 0.6s ease forwards;
+}
+
+@keyframes cardShimmer {
+  0%   { left: -100%; }
+  100% { left: 150%; }
+}
+
+/* ----- KARTU: Border animasi pada hover ----- */
+.card-tip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  border: 2px solid transparent;
+  background: var(--gradient-primary) border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.card-tip:hover::after {
+  opacity: 1;
+}
+
+/* ----- TYPING ANIMATION: Cursor berkedip ----- */
+#typing-cursor {
+  display: inline-block;
+  font-weight: 300;
+  color: var(--green-400);
+  animation: cursorBlink 0.9s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ----- HERO ILLUSTRATION: Orbit ring ----- */
+.illustration-card::before {
+  content: '';
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255,255,255,0.15);
+  animation: orbitRing 10s linear infinite;
+}
+
+@keyframes orbitRing {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ----- PARTIKEL DI HERO ----- */
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.3;
+  }
+  33% {
+    transform: translateY(-25px) translateX(10px) scale(1.1);
+    opacity: 0.6;
+  }
+  66% {
+    transform: translateY(-10px) translateX(-8px) scale(0.9);
+    opacity: 0.2;
+  }
+}
+
+@keyframes emojiFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-20px) rotate(15deg);
+    opacity: 0.25;
+  }
+}
+
+/* ----- PROGRESS BAR (dibuat oleh JS) ----- */
+.progress-container {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.progress-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  opacity: 0.95;
+}
+
+.progress-item {
+  margin-bottom: 18px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 7px;
+  opacity: 0.9;
+}
+
+.progress-percent {
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+}
+
+.progress-track {
+  height: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0.6));
+  width: 0%;
+  box-shadow: 0 0 8px rgba(255,255,255,0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animasi kilap di progress fill */
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -30%;
+  width: 30%;
+  height: 100%;
+  background: rgba(255,255,255,0.5);
+  animation: progressShine 2s ease-in-out infinite;
+}
+
+@keyframes progressShine {
+  0%   { left: -30%; }
+  100% { left: 130%; }
+}
+
+/* ----- RIPPLE EFFECT (dibuat oleh JS) ----- */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  transform: scale(0);
+  animation: rippleExpand 0.7s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleExpand {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* ----- WAVE DIVIDER (dibuat oleh JS) ----- */
+.wave-divider {
+  line-height: 0;
+  overflow: hidden;
+  margin-bottom: -1px;
+}
+
+.wave-divider svg {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+
+/* ----- STAGGER ANIMATE (ditambah JS) ----- */
+@keyframes staggerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stagger-animate {
+  animation: staggerFadeIn 0.5s ease both;
+}
+
+/* ----- MODAL: Animasi masuk yang lebih dramatis ----- */
+@keyframes bounceIn {
+  0%   { transform: scale(0.3); opacity: 0; }
+  50%  { transform: scale(1.08); opacity: 1; }
+  70%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* ----- STAT ITEMS: Glow saat counter selesai ----- */
+.stat-number {
+  animation: statGlow 3s ease-in-out infinite;
+}
+
+@keyframes statGlow {
+  0%, 100% { text-shadow: 0 0 0 rgba(74,222,128,0); }
+  50%       { text-shadow: 0 0 20px rgba(74,222,128,0.8); }
+}
+
+/* ----- EXERCISE EMOJI: Spin saat hover ----- */
+.exercise-card:hover .exercise-emoji {
+  animation: emojiSpin 0.5s ease;
+}
+
+@keyframes emojiSpin {
+  0%   { transform: scale(1.1) rotate(0deg); }
+  50%  { transform: scale(1.2) rotate(-15deg); }
+  100% { transform: scale(1.1) rotate(0deg); }
+}
+
+/* ----- SLEEP CLOCK: Pulse glow ----- */
+.clock-face {
+  animation: float 4s ease-in-out infinite, clockGlow 3s ease-in-out infinite;
+}
+
+@keyframes clockGlow {
+  0%, 100% { box-shadow: 0 8px 30px rgba(34,197,94,0.25); }
+  50%       { box-shadow: 0 8px 50px rgba(34,197,94,0.55), 0 0 0 10px rgba(34,197,94,0.06); }
+}
+
+/* ----- TIMELINE ITEMS: Slide in dari kiri ----- */
+.timeline-item {
+  transition: all 0.5s ease;
+}
+
+.timeline-item.revealed .timeline-content {
+  animation: slideFromLeft 0.5s ease both;
+}
+
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ----- FOOTER LINK: Hover animasi geser ----- */
+.footer-links a {
+  position: relative;
+  padding-left: 0;
+  transition: all var(--transition-fast);
+}
+
+.footer-links a::before {
+  content: '→';
+  position: absolute;
+  left: -18px;
+  opacity: 0;
+  transition: all var(--transition-fast);
+}
+
+.footer-links a:hover::before {
+  opacity: 1;
+  left: -4px;
+}
+
+/* ----- SCROLL TOP: Animasi berkedip saat muncul pertama ----- */
+.scroll-top.visible {
+  animation: scrollBtnAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes scrollBtnAppear {
+  from { opacity: 0; transform: translateY(20px) scale(0.6); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ----- FOOD CARD AVOID: Shake saat hover ----- */
+.food-avoid:hover {
+  animation: avoidShake 0.4s ease;
+}
+
+@keyframes avoidShake {
+  0%, 100% { transform: translateY(-6px) rotate(0deg); }
+  25%       { transform: translateY(-6px) rotate(-2deg); }
+  75%       { transform: translateY(-6px) rotate(2deg); }
+}
+
+/* ----- HERO CIRCLES: Morphing shapes ----- */
+.circle-1 {
+  animation: float 8s ease-in-out infinite, morphCircle1 15s ease-in-out infinite;
+}
+.circle-2 {
+  animation: float 6s ease-in-out infinite reverse, morphCircle2 12s ease-in-out infinite;
+}
+
+@keyframes morphCircle1 {
+  0%, 100% { border-radius: 50%; }
+  33%  { border-radius: 60% 40% 70% 30% / 40% 60% 40% 60%; }
+  66%  { border-radius: 30% 70% 40% 60% / 60% 30% 70% 40%; }
+}
+
+@keyframes morphCircle2 {
+  0%, 100% { border-radius: 50%; }
+  50%  { border-radius: 40% 60% 60% 40% / 60% 40% 60% 40%; }
+}
+
+/* ----- NAV LINK: Magnetic hover feel ----- */
+.nav-link {
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-normal);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 60%;
+}
+
+/* ----- DURATION CARDS: flip saat hover ----- */
+.duration-card {
+  transition: all var(--transition-normal);
+  cursor: default;
+}
+
+.duration-card:hover {
+  transform: translateY(-4px) scale(1.05);
+  border-color: var(--green-500);
+  box-shadow: var(--shadow-green);
+}
+
+/* ----- SECTION TRANSITION: Fade-in lebih halus ----- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.98);
+  transition:
+    opacity 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ----- CTA EMOJI: Bounce Loop ----- */
+.cta-emoji {
+  animation: ctaBounce 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes ctaBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30%       { transform: translateY(-16px) rotate(-5deg); }
+  60%       { transform: translateY(-8px) rotate(5deg); }
+}
+
+/* ----- CTA SECTION: Animated gradient ----- */
+.cta-section {
+  background: linear-gradient(135deg, #15803d, #1d4ed8, #15803d);
+  background-size: 300% 300%;
+  animation: ctaGradient 8s ease infinite;
+}
+
+@keyframes ctaGradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ----- HERO STATS BAR: Line animasi masuk ----- */
+.stat-divider {
+  animation: statLineGrow 1.5s 1s ease both;
+}
+
+@keyframes statLineGrow {
+  from { height: 0; opacity: 0; }
+  to   { height: 40px; opacity: 1; }
+}
+
+/* -----  CARD TIPS: Hover border gradient animasi ----- */
+@keyframes borderRotate {
+  from { --angle: 0deg; }
+  to   { --angle: 360deg; }
+}
+
+/* ----- FOOD TAG: Pop masuk ----- */
+.food-tag {
+  animation: tagPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes tagPop {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+

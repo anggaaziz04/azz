@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- =============================================
+       META TAGS - Informasi dasar tentang halaman
+       ============================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Healthy Life for Students - Panduan hidup sehat untuk pelajar. Tips pola hidup sehat, olahraga ringan, makanan bergizi, dan pentingnya tidur cukup." />
+  <meta name="keywords" content="hidup sehat, pelajar, olahraga, makanan sehat, tidur cukup, tips kesehatan" />
+  <title>Healthy Life for Students</title>
+
+  <!-- =============================================
+       FONT dari Google Fonts - Mengimpor font Poppins
+       ============================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- =============================================
+       LINK ke file style.css - Menghubungkan CSS eksternal
+       ============================================= -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- =============================================
+       BACKGROUND ICON LAYER
+       Lapisan ikon-ikon kecil bertema kesehatan yang
+       mengambang di seluruh background halaman.
+       Diisi secara otomatis oleh JavaScript (script.js)
+       ============================================= -->
+  <div id="bg-icons" aria-hidden="true"></div>
+
+  <!-- =============================================
+       HEADER & NAVIGASI
+       Menu navigasi di bagian atas halaman
+       ============================================= -->
+  <header class="header" id="header">
+    <nav class="navbar">
+      <!-- Logo website -->
+      <div class="logo">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">Healthy Life</span>
+      </div>
+
+      <!-- Tombol hamburger untuk menu di HP (toggle mobile menu) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Daftar menu navigasi -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">🏠 Home</a></li>
+        <li><a href="#tips" class="nav-link">💡 Tips Sehat</a></li>
+        <li><a href="#olahraga" class="nav-link">🏃 Olahraga</a></li>
+        <li><a href="#makanan" class="nav-link">🥗 Makanan Sehat</a></li>
+        <li><a href="#tidur" class="nav-link">😴 Pentingnya Tidur</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- =============================================
+       HERO SECTION
+       Bagian utama paling atas halaman
+       ============================================= -->
+  <section class="hero" id="home">
+    <!-- Dekorasi lingkaran di background -->
+    <div class="hero-circles">
+      <div class="circle circle-1"></div>
+      <div class="circle circle-2"></div>
+      <div class="circle circle-3"></div>
+    </div>
+
+    <div class="hero-content">
+      <!-- Badge kecil di atas judul -->
+      <div class="hero-badge">✨ Mulai Hidup Sehat Hari Ini</div>
+
+      <!-- Judul utama hero -->
+      <h1 class="hero-title">
+        <span class="title-line">Healthy Life</span>
+        <span class="title-line title-accent">for Students</span>
+      </h1>
+
+      <!-- Kalimat motivasi -->
+      <p class="hero-subtitle">
+        Tubuh yang sehat adalah pondasi prestasi terbaik.<br />
+        Mulailah kebiasaan baik hari ini untuk masa depan yang lebih cerah! 🌟
+      </p>
+
+      <!-- Tombol aksi di hero -->
+      <div class="hero-buttons">
+        <a href="#tips" class="btn btn-primary">Mulai Belajar</a>
+        <!-- Tombol tips acak - dikendalikan oleh JavaScript -->
+        <button class="btn btn-secondary" id="randomTipsBtn">
+          💡 Tips Sehat Hari Ini
+        </button>
+      </div>
+
+      <!-- Statistik kecil -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Jam Tidur</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">30</span>
+          <span class="stat-label">Menit Olahraga</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">2L</span>
+          <span class="stat-label">Air Putih/Hari</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ilustrasi karakter di hero -->
+    <div class="hero-illustration">
+      <div class="illustration-card">
+        <div class="illus-emoji">🧑‍🎓</div>
+        <div class="illus-pulse"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       MODAL / POPUP untuk Tips Sehat Acak
+       Muncul saat tombol "Tips Sehat Hari Ini" diklik
+       ============================================= -->
+  <div class="modal-overlay" id="tipsModal">
+    <div class="modal-box">
+      <!-- Tombol tutup modal -->
+      <button class="modal-close" id="closeModal">✕</button>
+      <div class="modal-icon" id="modalIcon">💡</div>
+      <h3 class="modal-title">Tips Sehat Hari Ini</h3>
+      <!-- Teks tips akan diisi oleh JavaScript -->
+      <p class="modal-content" id="modalContent">Memuat tips...</p>
+      <!-- Tombol untuk tips berikutnya -->
+      <button class="btn btn-primary" id="nextTipBtn">Tips Lainnya 🔄</button>
+    </div>
+  </div>
+
+  <!-- =============================================
+       MAIN CONTENT - Konten utama website
+       ============================================= -->
+  <main>
+
+    <!-- =========================================
+         SECTION 1: TIPS POLA HIDUP SEHAT
+         ========================================= -->
+    <section class="section" id="tips">
+      <div class="container">
+        <!-- Judul section -->
+        <div class="section-header">
+          <span class="section-badge">💡 Tips Kesehatan</span>
+          <h2 class="section-title">Tips Pola Hidup Sehat</h2>
+          <p class="section-desc">
+            Kebiasaan kecil yang dilakukan setiap hari bisa membuat perubahan besar
+            pada kesehatanmu. Coba mulai dari hal-hal sederhana ini!
+          </p>
+        </div>
+
+        <!-- Grid kartu tips kesehatan -->
+        <div class="cards-grid">
+
+          <!-- Kartu 1: Minum Air Putih -->
+          <div class="card card-tip" tabindex="0">
+            <div class="card-icon">💧</div>
+            <h3 class="card-title">Minum Air Putih Cukup</h3>
+            <p class="card-text">
+              Minum minimal <strong>8 gelas (2 liter)</strong> air putih setiap hari.
+              Air membantu konsentrasi, menghindarkan dari sakit kepala, dan menjaga
+              energi saat belajar.
+            </p>
+            <div class="card-tip-label">⏰ Setiap hari</div>
+          </div>
+
+          <!-- Kartu 2: Sarapan Pagi -->
+          <div class="card card-tip" tabindex="0">
+            <div class="card-icon">🌅</div>
+            <h3 class="card-title">Jangan Lewatkan Sarapan</h3>
+            <p class="card-text">
+              Sarapan adalah bahan bakar otak di pagi hari. Tanpa sarapan, kamu
+              akan sulit berkonsentrasi dan mudah mengantuk di kelas. Pilih makanan
+              bergizi seperti telur, roti, atau buah.
+            </p>
+            <div class="card-tip-label">🍳 Setiap pagi</div>
+          </div>
+
+          <!-- Kartu 3: Cuci Tangan -->
+          <div class="card card-tip" tabindex="0">
+            <div class="card-icon">🧼</div>
+            <h3 class="card-title">Cuci Tangan Secara Teratur</h3>
+            <p class="card-text">
+              Mencuci tangan dengan sabun selama 20 detik efektif mencegah penyakit.
+              Lakukan sebelum makan, setelah dari toilet, dan setelah beraktivitas
+              di luar ruangan.
+            </p>
+            <div class="card-tip-label">🦠 Cegah penyakit</div>
+          </div>
+
+          <!-- Kartu 4: Istirahat dari Layar -->
+          <div class="card card-tip" tabindex="0">
+            <div class="card-icon">👁️</div>
+            <h3 class="card-title">Istirahatkan Mata dari Layar</h3>
+            <p class="card-text">
+              Gunakan aturan <strong>20-20-20</strong>: setiap 20 menit menatap layar,
+              lihat objek yang berjarak 20 kaki (6 meter) selama 20 detik.
+              Ini mencegah mata lelah dan sakit kepala.
+            </p>
+            <div class="card-tip-label">📱 Saat belajar online</div>
+          </div>
+
+          <!-- Kartu 5: Kelola Stres -->
+          <div class="card card-tip" tabindex="0">
+            <div class="card-icon">🧘</div>
+            <h3 class="card-title">Kelola Stres dengan Baik</h3>
+            <p class="card-text">
+              Tekanan belajar bisa menumpuk. Atasi stres dengan napas dalam,
+              berbicara dengan orang tua atau temanmu, menulis jurnal, atau
+              melakukan hobi yang kamu sukai.
+            </p>
+            <div class="card-tip-label">🌈 Jaga mental</div>
+          </div>
+
+          <!-- Kartu 6: Jaga Kebersihan Diri -->
+          <div class="card card-tip" tabindex="0">
+            <div class="card-icon">🪥</div>
+            <h3 class="card-title">Jaga Kebersihan Diri</h3>
+            <p class="card-text">
+              Mandi 2x sehari, sikat gigi pagi dan malam, serta kenakan pakaian bersih.
+              Kebersihan diri bukan hanya untuk kesehatan, tapi juga meningkatkan
+              kepercayaan diri saat di sekolah.
+            </p>
+            <div class="card-tip-label">🛁 Rutinitas harian</div>
+          </div>
+
+        </div><!-- end cards-grid -->
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 2: OLAHRAGA RINGAN
+         ========================================= -->
+    <section class="section section-alt" id="olahraga">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">🏃 Gerak Aktif</span>
+          <h2 class="section-title">Olahraga Ringan untuk Pelajar</h2>
+          <p class="section-desc">
+            Tidak perlu alat mahal atau tempat khusus. Olahraga ini bisa kamu lakukan
+            di rumah, di sekolah, atau bahkan di kamar kos!
+          </p>
+        </div>
+
+        <!-- Layout dua kolom: info + kartu olahraga -->
+        <div class="exercise-layout">
+
+          <!-- Kolom kiri: penjelasan manfaat -->
+          <div class="exercise-info">
+            <h3>Kenapa Pelajar Perlu Berolahraga?</h3>
+            <ul class="benefit-list">
+              <li>
+                <span class="benefit-icon">🧠</span>
+                <div>
+                  <strong>Meningkatkan Konsentrasi</strong>
+                  <p>Olahraga meningkatkan aliran darah ke otak sehingga kamu lebih fokus belajar.</p>
+                </div>
+              </li>
+              <li>
+                <span class="benefit-icon">😊</span>
+                <div>
+                  <strong>Mengurangi Stres</strong>
+                  <p>Aktivitas fisik melepaskan endorfin, hormon yang membuat kamu merasa bahagia.</p>
+                </div>
+              </li>
+              <li>
+                <span class="benefit-icon">💪</span>
+                <div>
+                  <strong>Menjaga Berat Badan Ideal</strong>
+                  <p>Rutin bergerak mencegah obesitas dan menjaga metabolisme tubuh.</p>
+                </div>
+              </li>
+              <li>
+                <span class="benefit-icon">😴</span>
+                <div>
+                  <strong>Tidur Lebih Nyenyak</strong>
+                  <p>Pelajar yang aktif bergerak cenderung tidur lebih cepat dan lebih berkualitas.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Kolom kanan: kartu jenis olahraga -->
+          <div class="exercise-cards">
+
+            <!-- Kartu Olahraga 1 -->
+            <div class="card exercise-card" tabindex="0">
+              <div class="exercise-emoji">🚶</div>
+              <div class="exercise-detail">
+                <h4>Jalan Kaki</h4>
+                <p>Berjalan kaki 20–30 menit setiap hari sudah cukup untuk menjaga kesehatan jantung. Bisa dilakukan saat pergi ke sekolah!</p>
+                <div class="exercise-meta">
+                  <span>⏱ 20–30 menit</span>
+                  <span>🌟 Mudah</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Olahraga 2 -->
+            <div class="card exercise-card" tabindex="0">
+              <div class="exercise-emoji">🤸</div>
+              <div class="exercise-detail">
+                <h4>Peregangan / Stretching</h4>
+                <p>Lakukan 10 menit peregangan di pagi hari atau setelah lama duduk belajar. Membantu mengurangi kaku otot dan meningkatkan fleksibilitas.</p>
+                <div class="exercise-meta">
+                  <span>⏱ 10 menit</span>
+                  <span>🌟 Sangat mudah</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Olahraga 3 -->
+            <div class="card exercise-card" tabindex="0">
+              <div class="exercise-emoji">⬆️</div>
+              <div class="exercise-detail">
+                <h4>Push-up & Sit-up</h4>
+                <p>Mulai dengan 10 repetisi, lalu tingkatkan secara bertahap. Tidak butuh alat, bisa dilakukan di kamar tidur kapan saja.</p>
+                <div class="exercise-meta">
+                  <span>⏱ 15 menit</span>
+                  <span>🌟 Sedang</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Olahraga 4 -->
+            <div class="card exercise-card" tabindex="0">
+              <div class="exercise-emoji">🚴</div>
+              <div class="exercise-detail">
+                <h4>Bersepeda</h4>
+                <p>Bersepeda 30 menit 3x seminggu sangat baik untuk kesehatan jantung dan paru-paru. Bisa jadi transportasi sekaligus olahraga!</p>
+                <div class="exercise-meta">
+                  <span>⏱ 30 menit</span>
+                  <span>🌟 Mudah</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Olahraga 5 -->
+            <div class="card exercise-card" tabindex="0">
+              <div class="exercise-emoji">🧘</div>
+              <div class="exercise-detail">
+                <h4>Yoga &amp; Meditasi</h4>
+                <p>Yoga ringan 15 menit membantu menenangkan pikiran dan memperbaiki postur tubuh yang sering bungkuk karena belajar.</p>
+                <div class="exercise-meta">
+                  <span>⏱ 15 menit</span>
+                  <span>🌟 Mudah</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kartu Olahraga 6 -->
+            <div class="card exercise-card" tabindex="0">
+              <div class="exercise-emoji">🏸</div>
+              <div class="exercise-detail">
+                <h4>Olahraga Tim (Badminton/Basket)</h4>
+                <p>Selain sehat, olahraga tim melatih kerja sama dan meningkatkan kemampuan sosialmu bersama teman-teman.</p>
+                <div class="exercise-meta">
+                  <span>⏱ 45 menit</span>
+                  <span>🌟 Menyenangkan</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- end exercise-cards -->
+        </div><!-- end exercise-layout -->
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 3: MAKANAN SEHAT
+         ========================================= -->
+    <section class="section" id="makanan">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">🥗 Nutrisi Terbaik</span>
+          <h2 class="section-title">Makanan Sehat untuk Pelajar</h2>
+          <p class="section-desc">
+            Makanan yang kamu konsumsi adalah bahan bakar otak. Pilih makanan bergizi
+            agar kamu tetap semangat dan fokus saat belajar!
+          </p>
+        </div>
+
+        <!-- Tab navigasi makanan -->
+        <div class="food-tabs">
+          <button class="tab-btn active" data-tab="otak">🧠 Untuk Otak</button>
+          <button class="tab-btn" data-tab="energi">⚡ Untuk Energi</button>
+          <button class="tab-btn" data-tab="hindari">🚫 Makanan yang Dihindari</button>
+        </div>
+
+        <!-- Konten Tab: Makanan untuk Otak -->
+        <div class="tab-content active" id="tab-otak">
+          <div class="food-grid">
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🐟</div>
+              <h4>Ikan Salmon &amp; Tuna</h4>
+              <p>Kaya Omega-3 yang sangat penting untuk perkembangan dan fungsi otak. Konsumsi 2-3x seminggu.</p>
+              <div class="food-tag">Omega-3</div>
+            </div>
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🫐</div>
+              <h4>Blueberry</h4>
+              <p>Mengandung antioksidan tinggi yang melindungi otak dari kerusakan dan meningkatkan daya ingat.</p>
+              <div class="food-tag">Antioksidan</div>
+            </div>
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🥚</div>
+              <h4>Telur</h4>
+              <p>Sumber kolin yang membantu pembentukan sel otak dan meningkatkan daya ingat serta konsentrasi.</p>
+              <div class="food-tag">Kolin</div>
+            </div>
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🥦</div>
+              <h4>Brokoli</h4>
+              <p>Kaya vitamin K dan antioksidan yang mendukung daya ingat dan kesehatan otak jangka panjang.</p>
+              <div class="food-tag">Vitamin K</div>
+            </div>
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🌰</div>
+              <h4>Kacang-kacangan</h4>
+              <p>Mengandung vitamin E, lemak sehat, dan antioksidan yang melindungi sel otak dari kerusakan.</p>
+              <div class="food-tag">Vitamin E</div>
+            </div>
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🍫</div>
+              <h4>Dark Chocolate</h4>
+              <p>Mengandung flavonoid dan kafein yang meningkatkan fokus dan suasana hati. Pilih yang &gt;70% kakao.</p>
+              <div class="food-tag">Flavonoid</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Konten Tab: Makanan untuk Energi -->
+        <div class="tab-content" id="tab-energi">
+          <div class="food-grid">
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🍌</div>
+              <h4>Pisang</h4>
+              <p>Sumber energi cepat yang alami. Kaya potasium dan vitamin B6 untuk menjaga stamina sepanjang hari.</p>
+              <div class="food-tag">Energi Cepat</div>
+            </div>
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🌾</div>
+              <h4>Oatmeal</h4>
+              <p>Karbohidrat kompleks yang memberikan energi tahan lama. Sarapan oatmeal bikin kenyang hingga siang.</p>
+              <div class="food-tag">Energi Tahan Lama</div>
+            </div>
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🍠</div>
+              <h4>Ubi Jalar</h4>
+              <p>Pengganti nasi yang lebih sehat dengan indeks glikemik rendah. Kaya serat dan beta-karoten.</p>
+              <div class="food-tag">Serat Tinggi</div>
+            </div>
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🥛</div>
+              <h4>Susu &amp; Yogurt</h4>
+              <p>Kombinasi protein, karbohidrat, dan lemak yang baik untuk menjaga energi dan kesehatan tulang.</p>
+              <div class="food-tag">Protein &amp; Kalsium</div>
+            </div>
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🍎</div>
+              <h4>Buah Apel</h4>
+              <p>Mengandung gula alami dan serat yang melepaskan energi secara perlahan. Camilan terbaik saat belajar.</p>
+              <div class="food-tag">Gula Alami</div>
+            </div>
+            <div class="food-card" tabindex="0">
+              <div class="food-emoji">🥑</div>
+              <h4>Alpukat</h4>
+              <p>Lemak sehat (asam oleat) yang mendukung fungsi otak dan membantu menjaga energi stabil sepanjang hari.</p>
+              <div class="food-tag">Lemak Sehat</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Konten Tab: Makanan yang Dihindari -->
+        <div class="tab-content" id="tab-hindari">
+          <div class="food-grid">
+            <div class="food-card food-avoid" tabindex="0">
+              <div class="food-emoji">🥤</div>
+              <h4>Minuman Manis &amp; Soda</h4>
+              <p>Mengandung gula berlebih yang menyebabkan lonjakan dan penurunan energi drastis. Gangggu konsentrasi belajar.</p>
+              <div class="food-tag food-tag-bad">❌ Hindari</div>
+            </div>
+            <div class="food-card food-avoid" tabindex="0">
+              <div class="food-emoji">🍟</div>
+              <h4>Makanan Cepat Saji</h4>
+              <p>Tinggi lemak jenuh dan garam. Konsumsi berlebihan meningkatkan risiko obesitas dan menurunkan fungsi otak.</p>
+              <div class="food-tag food-tag-bad">❌ Batasi</div>
+            </div>
+            <div class="food-card food-avoid" tabindex="0">
+              <div class="food-emoji">🍬</div>
+              <h4>Permen &amp; Snack Manis</h4>
+              <p>Gula berlebih merusak gigi, memperburuk suasana hati, dan membuat kamu cepat lapar kembali.</p>
+              <div class="food-tag food-tag-bad">❌ Batasi</div>
+            </div>
+            <div class="food-card food-avoid" tabindex="0">
+              <div class="food-emoji">☕</div>
+              <h4>Kafein Berlebihan</h4>
+              <p>Terlalu banyak kopi atau minuman berenergi menyebabkan kecemasan, jantung berdebar, dan gangguan tidur.</p>
+              <div class="food-tag food-tag-bad">❌ Batasi</div>
+            </div>
+            <div class="food-card food-avoid" tabindex="0">
+              <div class="food-emoji">🧂</div>
+              <h4>Makanan Terlalu Asin</h4>
+              <p>Konsumsi garam berlebih meningkatkan tekanan darah dan menyebabkan tubuh kekurangan cairan.</p>
+              <div class="food-tag food-tag-bad">❌ Kurangi</div>
+            </div>
+            <div class="food-card food-avoid" tabindex="0">
+              <div class="food-emoji">🍕</div>
+              <h4>Makan Tidak Teratur</h4>
+              <p>Melewatkan waktu makan atau makan tidak teratur mengganggu metabolisme dan konsentrasi belajar.</p>
+              <div class="food-tag food-tag-bad">❌ Jangan dilakukan</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================
+         SECTION 4: PENTINGNYA TIDUR
+         ========================================= -->
+    <section class="section section-alt" id="tidur">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">😴 Istirahat Berkualitas</span>
+          <h2 class="section-title">Pentingnya Tidur Cukup</h2>
+          <p class="section-desc">
+            Tidur bukan berarti malas! Tidur yang cukup adalah kunci untuk
+            otak yang sehat, tubuh yang kuat, dan nilai yang baik.
+          </p>
+        </div>
+
+        <!-- Waktu tidur yang direkomendasikan -->
+        <div class="sleep-recommendation">
+          <div class="sleep-clock">
+            <div class="clock-face">
+              <span class="clock-emoji">🌙</span>
+            </div>
+          </div>
+          <div class="sleep-info">
+            <h3>Berapa Lama Pelajar Harus Tidur?</h3>
+            <div class="sleep-duration">
+              <div class="duration-card">
+                <span class="dur-age">SD (6–12 tahun)</span>
+                <span class="dur-hours">9–12 jam</span>
+              </div>
+              <div class="duration-card dur-highlight">
+                <span class="dur-age">SMP/SMA (13–18 tahun)</span>
+                <span class="dur-hours">8–10 jam</span>
+              </div>
+              <div class="duration-card">
+                <span class="dur-age">Mahasiswa (18+ tahun)</span>
+                <span class="dur-hours">7–9 jam</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manfaat tidur cukup -->
+        <div class="sleep-benefits">
+          <h3 class="sub-title">Manfaat Tidur yang Cukup 💫</h3>
+          <div class="benefits-grid">
+            <div class="benefit-card" tabindex="0">
+              <div class="benefit-icon-big">🧠</div>
+              <h4>Meningkatkan Memori</h4>
+              <p>Saat tidur, otak memproses dan menyimpan semua yang kamu pelajari hari itu menjadi memori jangka panjang.</p>
+            </div>
+            <div class="benefit-card" tabindex="0">
+              <div class="benefit-icon-big">⚡</div>
+              <h4>Memulihkan Energi</h4>
+              <p>Tubuh memperbaiki sel-sel yang rusak dan mengisi ulang energi untuk aktivitas esok hari.</p>
+            </div>
+            <div class="benefit-card" tabindex="0">
+              <div class="benefit-icon-big">😊</div>
+              <h4>Menjaga Mood</h4>
+              <p>Kurang tidur membuat kamu mudah emosi dan stres. Tidur cukup membantu menjaga suasana hati tetap positif.</p>
+            </div>
+            <div class="benefit-card" tabindex="0">
+              <div class="benefit-icon-big">🛡️</div>
+              <h4>Memperkuat Imun</h4>
+              <p>Sistem kekebalan tubuh bekerja paling aktif saat tidur. Tidur cukup = lebih jarang sakit!</p>
+            </div>
+            <div class="benefit-card" tabindex="0">
+              <div class="benefit-icon-big">📈</div>
+              <h4>Meningkatkan Prestasi</h4>
+              <p>Pelajar yang tidur cukup terbukti memiliki nilai akademik yang lebih baik dibanding yang kurang tidur.</p>
+            </div>
+            <div class="benefit-card" tabindex="0">
+              <div class="benefit-icon-big">🏋️</div>
+              <h4>Menjaga Berat Badan</h4>
+              <p>Tidur cukup mengatur hormon nafsu makan. Kurang tidur justru membuatmu ingin makan lebih banyak.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tips tidur yang baik -->
+        <div class="sleep-tips">
+          <h3 class="sub-title">Tips Tidur yang Berkualitas 🌙</h3>
+          <div class="tips-timeline">
+
+            <div class="timeline-item">
+              <div class="timeline-time">2 Jam Sebelum Tidur</div>
+              <div class="timeline-content">
+                <span class="timeline-icon">📵</span>
+                <div>
+                  <strong>Jauhkan Gadget</strong>
+                  <p>Cahaya biru dari layar HP menghalangi produksi melatonin (hormon tidur). Simpan HP dan nikmati waktu santai.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time">1 Jam Sebelum Tidur</div>
+              <div class="timeline-content">
+                <span class="timeline-icon">📖</span>
+                <div>
+                  <strong>Baca Buku atau Jurnal</strong>
+                  <p>Membaca buku fisik atau menulis jurnal membantu menenangkan pikiran dan mempersiapkan otak untuk tidur.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time">30 Menit Sebelum Tidur</div>
+              <div class="timeline-content">
+                <span class="timeline-icon">🛁</span>
+                <div>
+                  <strong>Mandi Air Hangat</strong>
+                  <p>Mandi air hangat menurunkan suhu tubuh inti yang memicu rasa kantuk alami dan membuat tidur lebih nyenyak.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-time">Saat Tidur</div>
+              <div class="timeline-content">
+                <span class="timeline-icon">🌡️</span>
+                <div>
+                  <strong>Atur Suhu &amp; Kegelapan Ruangan</strong>
+                  <p>Kamar yang gelap, sejuk (18–22°C), dan tenang adalah kondisi ideal untuk tidur berkualitas tinggi.</p>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- end tips-timeline -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================
+         CTA SECTION - Ajakan bertindak
+         ========================================= -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <div class="cta-emoji">🚀</div>
+          <h2>Siap Memulai Hidup Sehat?</h2>
+          <p>
+            Perubahan besar dimulai dari langkah kecil. Pilih satu kebiasaan sehat
+            hari ini dan mulailah perjalananmu menuju versi terbaik dirimu!
+          </p>
+          <div class="cta-buttons">
+            <a href="#tips" class="btn btn-white">Lihat Tips Lagi</a>
+            <button class="btn btn-outline-white" id="randomTipsBtnBottom">
+              💡 Tips Acak
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =============================================
+       FOOTER
+       Bagian bawah halaman
+       ============================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Kolom 1: Tentang website -->
+        <div class="footer-col">
+          <div class="footer-logo">
+            <span>🌿</span> Healthy Life for Students
+          </div>
+          <p class="footer-desc">
+            Website edukasi kesehatan untuk pelajar Indonesia. Mari bersama
+            wujudkan generasi muda yang sehat, cerdas, dan berprestasi!
+          </p>
+        </div>
+
+        <!-- Kolom 2: Navigasi cepat -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Navigasi Cepat</h4>
+          <ul class="footer-links">
+            <li><a href="#home">🏠 Home</a></li>
+            <li><a href="#tips">💡 Tips Sehat</a></li>
+            <li><a href="#olahraga">🏃 Olahraga</a></li>
+            <li><a href="#makanan">🥗 Makanan Sehat</a></li>
+            <li><a href="#tidur">😴 Pentingnya Tidur</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Quote motivasi -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Motivasi Sehat</h4>
+          <blockquote class="footer-quote">
+            "Kesehatan adalah mahkota yang dipakai oleh orang sehat,
+            namun hanya orang sakit yang dapat melihatnya."
+          </blockquote>
+          <p class="footer-quote-author">— Ibn Sina (Avicenna), Bapak Kedokteran Dunia</p>
+        </div>
+
+      </div><!-- end footer-grid -->
+
+      <!-- Garis pemisah -->
+      <div class="footer-divider"></div>
+
+      <!-- Pesan motivasi di bawah footer -->
+      <div class="footer-bottom">
+        <p class="footer-message">
+          🌟 <strong>Ingat:</strong> Tubuh sehat adalah investasi terbaik untuk
+          masa depanmu. Jaga kesehatanmu mulai hari ini! 💪
+        </p>
+        <p class="footer-copy">
+          © 2026 Healthy Life for Students. Dibuat dengan ❤️ untuk pelajar Indonesia.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Tombol scroll ke atas -->
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll ke atas">⬆️</button>
+
+  <!-- =============================================
+       LINK ke file script.js - Di bagian paling bawah
+       agar halaman selesai dimuat sebelum JavaScript dijalankan
+       ============================================= -->
+  <script src="script.js"></script>
+
+</body>
+</html>
